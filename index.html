@@ -4,9 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tiha Podrška — Quiet Support</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-base: #fdf7f2;
@@ -15,780 +12,183 @@
       --surface-soft: #fcf4ee;
       --ink: #2c2420;
       --ink-muted: #665850;
-      --ink-soft: #8a7970;
-      --terracotta: #c96a4b;
-      --terracotta-dark: #a85135;
-      --peach: #f3b896;
-      --peach-soft: #fde8da;
-      --lavender: #8c7db8;
-      --lavender-soft: #efecf9;
-      --sage: #5d8a72;
-      --sage-soft: #e6f2eb;
-      --amber: #c9862c;
-      --amber-soft: #fdf1dc;
-      --border: #ead7c8;
-      --border-gold: #dfab82;
-      --shadow: 0 16px 40px rgba(92, 56, 38, 0.08);
-      --shadow-soft: 0 8px 24px rgba(92, 56, 38, 0.05);
-      --radius-xl: 28px;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --chat-accent: #c96a4b;
-      --chat-bubble-visitor: #fde8da;
-      --chat-bubble-marina: #e6f2eb;
+      --accent: #c86d51;
+      --accent-dark: #a65339;
+      --accent-soft: #f6e3da;
+      --ok-bg: #e7f4ec;
+      --ok-text: #1f6b3b;
+      --warn-bg: #fff3db;
+      --warn-text: #8a5a00;
+      --border: #ead9cd;
+      --shadow: 0 10px 30px rgba(44, 36, 32, 0.08);
     }
 
     * {
       box-sizing: border-box;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background:
-        radial-gradient(circle at 12% 10%, rgba(243, 184, 150, 0.34), transparent 36%),
-        radial-gradient(circle at 88% 16%, rgba(140, 125, 184, 0.16), transparent 38%),
-        radial-gradient(circle at 80% 88%, rgba(93, 138, 114, 0.16), transparent 40%),
-        linear-gradient(165deg, var(--bg-base) 0%, var(--bg-warm) 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-warm) 100%);
       color: var(--ink);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
+      min-height: 100vh;
+      padding: 16px;
     }
 
-    .font-hand {
-      font-family: 'Caveat', cursive;
-      letter-spacing: 0.01em;
-    }
-
-    .bg-blobs {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .blob {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(42px);
-      opacity: 0.55;
-    }
-
-    .blob-1 {
-      width: 280px;
-      height: 280px;
-      top: -60px;
-      left: -50px;
-      background: #f6c7ab;
-    }
-
-    .blob-2 {
-      width: 240px;
-      height: 240px;
-      top: 26%;
-      right: -70px;
-      background: #dcd4f5;
-    }
-
-    .blob-3 {
-      width: 260px;
-      height: 260px;
-      bottom: -70px;
-      left: 16%;
-      background: #cce7d8;
-    }
-
-    .page-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
-      margin: 22px auto 40px;
-      padding: 0 14px;
-    }
-
-    .outer-frame {
-      background: rgba(255, 253, 251, 0.88);
-      backdrop-filter: blur(10px);
-      border: 2px solid var(--border-gold);
-      border-radius: var(--radius-xl);
-      padding: 8px;
-      box-shadow: var(--shadow);
-    }
-
-    .inner-frame {
-      border: 1.5px dashed rgba(201, 106, 75, 0.42);
-      border-radius: calc(var(--radius-xl) - 6px);
-      padding: 20px;
-      background: linear-gradient(180deg, rgba(255, 253, 251, 0.96) 0%, rgba(252, 244, 238, 0.92) 100%);
-    }
-
-    /* Top Bar */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon-wrap {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--peach-soft), #f9d8c3);
-      border: 1.5px solid var(--border-gold);
-      display: grid;
-      place-items: center;
-      box-shadow: var(--shadow-soft);
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      margin: 0;
-      font-size: 2.05rem;
-      line-height: 1.05;
-      color: var(--terracotta-dark);
-      font-weight: 700;
-    }
-
-    .brand-subtitle {
-      margin: 2px 0 0;
-      font-size: 0.86rem;
-      color: var(--ink-muted);
-    }
-
-    .topbar-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .status-online {
-      background: var(--sage-soft);
-      color: #2f5e45;
-      border-color: #b7dcc7;
-    }
-    .status-online .status-dot {
-      background: #2f9e66;
-      box-shadow: 0 0 0 4px rgba(47, 158, 102, 0.18);
-    }
-
-    .status-away {
-      background: var(--amber-soft);
-      color: #7c4d0e;
-      border-color: #f3d39b;
-    }
-    .status-away .status-dot {
-      background: #d4881c;
-      box-shadow: 0 0 0 4px rgba(212, 136, 28, 0.18);
-    }
-
-    .status-later {
-      background: var(--lavender-soft);
-      color: #4b3d7a;
-      border-color: #cfc6eb;
-    }
-    .status-later .status-dot {
-      background: #7665ad;
-      box-shadow: 0 0 0 4px rgba(118, 101, 173, 0.18);
-    }
-
-    .status-switcher {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-      gap: 2px;
-    }
-
-    .status-btn, .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 6px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .status-btn.active, .lang-btn.active {
-      background: var(--terracotta);
-      color: #fff;
-    }
-
-    .lang-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 600;
-      border-radius: var(--radius-sm);
-      padding: 9px 14px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: var(--border-gold);
-    }
-
-    .btn:active {
-      transform: translateY(0);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, var(--terracotta), var(--terracotta-dark));
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 16px rgba(168, 81, 53, 0.24);
-    }
-
-    .btn-primary:hover {
-      background: linear-gradient(135deg, #d37151, #9e482c);
-    }
-
-    .btn-soft {
-      background: var(--peach-soft);
-      color: var(--terracotta-dark);
-      border-color: #ebc2a8;
-    }
-
-    .btn-sage {
-      background: var(--sage-soft);
-      color: #2c5a42;
-      border-color: #b7d9c6;
-    }
-
-    .btn-danger-soft {
-      background: #fdf0ed;
-      color: #9e3824;
-      border-color: #ecc2b9;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    /* Status Info Banner */
-    .status-banner {
-      margin-top: 14px;
-      padding: 11px 16px;
-      border-radius: var(--radius-md);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-      color: var(--ink-muted);
-    }
-
-    /* Notification Banner (Simulated Phone Alert) */
-    .phone-alert-banner {
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: var(--radius-md);
-      background: linear-gradient(90deg, #fff6ec 0%, #f5f1ff 100%);
-      border: 1.5px solid #d7c7f5;
-      box-shadow: var(--shadow-soft);
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      animation: popIn 0.24s ease;
-    }
-
-    .phone-alert-banner.visible {
-      display: flex;
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(-6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Main Grid */
-    .main-grid {
-      margin-top: 20px;
-      display: grid;
-      grid-template-columns: 330px minmax(0, 1fr);
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 940px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Sidebar & Cards */
-    .sidebar {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
-      box-shadow: var(--shadow-soft);
-      position: relative;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
     }
 
-    .card-framed::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px dashed rgba(223, 171, 130, 0.45);
-      border-radius: calc(var(--radius-lg) - 5px);
-      pointer-events: none;
-    }
-
-    .heart-hands-box {
-      text-align: center;
-      padding: 8px 6px 4px;
-    }
-
-    .heart-quote {
-      margin: 8px 0 4px;
-      font-size: 1.55rem;
-      line-height: 1.15;
-      color: var(--terracotta-dark);
-      font-weight: 700;
-    }
-
-    .heart-caption {
-      margin: 0;
-      font-size: 0.84rem;
-      color: var(--ink-muted);
-    }
-
-    .card-title {
-      margin: 0 0 8px;
-      font-size: 1.42rem;
-      line-height: 1.1;
-      color: var(--terracotta-dark);
-      font-weight: 700;
-    }
-
-    .marina-note {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--ink);
-    }
-
-    .marina-tag {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: #35634b;
-      background: var(--sage-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    /* Inbox / Conversations List */
-    .inbox-header {
+    .header-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .conv-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 290px;
-      overflow-y: auto;
-      padding-right: 2px;
-    }
-
-    .conv-item {
-      width: 100%;
-      text-align: left;
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 12px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      font-family: inherit;
-    }
-
-    .conv-item:hover {
-      border-color: var(--border-gold);
-      background: #fff8f3;
-    }
-
-    .conv-item.active {
-      background: var(--peach-soft);
-      border-color: var(--terracotta);
-    }
-
-    .conv-top {
-      display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .unread-badge {
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-    }
-
-    .conv-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.75rem;
-      color: var(--ink-soft);
-      margin-top: 3px;
-    }
-
-    .conv-preview {
-      font-size: 0.8rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Chat Area */
-    .chat-panel {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      min-height: 620px;
-      overflow: hidden;
-    }
-
-    .chat-header {
-      padding: 14px 18px;
-      background: linear-gradient(120deg, #fff6ef 0%, #f7f3ff 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-    }
-
-    .role-toggle {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 3px;
-    }
-
-    .role-btn {
-      border: none;
-      background: transparent;
-      color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-
-    .role-btn.active {
-      background: var(--lavender);
-      color: #fff;
-    }
-
-    .chat-toolbar {
-      padding: 10px 18px;
-      background: var(--surface-soft);
-      border-bottom: 1px solid var(--border);
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .toolbar-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .session-code-box {
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: var(--radius-sm);
-    }
-
-    /* Entry / Mood Box */
-    .entry-box {
-      padding: 16px 18px;
-      background: #fffaf6;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .entry-hand-title {
+    h1 {
       margin: 0 0 6px;
       font-size: 1.65rem;
-      line-height: 1.1;
-      color: var(--terracotta-dark);
-      font-weight: 700;
     }
 
-    .mood-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin: 10px 0 12px;
-    }
-
-    .mood-chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-
-    .mood-chip.active {
-      background: var(--chat-accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
-    .entry-fields {
-      display: grid;
-      grid-template-columns: 200px minmax(0, 1fr);
-      gap: 10px;
-    }
-
-    @media (max-width: 640px) {
-      .entry-fields {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .input, .textarea, .select {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 12px;
-      outline: none;
-    }
-
-    .input:focus, .textarea:focus, .select:focus {
-      border-color: var(--terracotta);
-      box-shadow: 0 0 0 3px rgba(201, 106, 75, 0.14);
-    }
-
-    .disclaimer-line {
-      margin: 10px 0 0;
-      font-size: 0.77rem;
-      color: var(--ink-soft);
-    }
-
-    /* Messages Stream */
-    .messages-area {
-      flex: 1;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 390px;
-      overflow-y: auto;
-      background:
-        radial-gradient(circle at 90% 10%, rgba(243, 184, 150, 0.12), transparent 35%),
-        var(--surface);
-    }
-
-    .msg-row {
-      display: flex;
-      flex-direction: column;
-      max-width: 82%;
-    }
-
-    .msg-row.visitor {
-      align-self: flex-end;
-      align-items: flex-end;
-    }
-
-    .msg-row.marina {
-      align-self: flex-start;
-      align-items: flex-start;
-    }
-
-    .msg-meta {
-      font-size: 0.73rem;
-      color: var(--ink-soft);
-      margin-bottom: 3px;
-      padding: 0 4px;
-    }
-
-    .msg-bubble {
-      padding: 11px 14px;
-      border-radius: 16px;
-      font-size: 0.9rem;
-      white-space: pre-wrap;
-      word-break: break-word;
-      box-shadow: 0 2px 8px rgba(44, 36, 32, 0.04);
-    }
-
-    .msg-row.visitor .msg-bubble {
-      background: var(--chat-bubble-visitor);
-      border-bottom-right-radius: 4px;
-    }
-
-    .msg-row.marina .msg-bubble {
-      background: var(--chat-bubble-marina);
-      border-bottom-left-radius: 4px;
-    }
-
-    /* Quick Prompts */
-    .quick-prompts {
-      padding: 8px 18px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      background: var(--surface-soft);
-      border-top: 1px solid var(--border);
-    }
-
-    .quick-chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
+    .subtitle {
+      margin: 0;
       color: var(--ink-muted);
-      font-family: inherit;
-      font-size: 0.76rem;
-      padding: 5px 10px;
-      border-radius: 999px;
-      cursor: pointer;
+      line-height: 1.45;
     }
 
-    .quick-chip:hover {
-      border-color: var(--terracotta);
-      color: var(--terracotta-dark);
-    }
-
-    /* Composer */
-    .composer {
-      padding: 14px 18px;
-      border-top: 1px solid var(--border);
-      background: #fffdfb;
-      display: flex;
-      gap: 10px;
-      align-items: flex-end;
-    }
-
-    .textarea {
-      min-height: 46px;
-      max-height: 130px;
-      resize: vertical;
-    }
-
-    /* Footer */
-    .page-footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
+    .pill {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: var(--ok-bg);
+      color: var(--ok-text);
     }
 
-    /* Modal */
+    .pill.away {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      touch-action: manipulation;
+    }
+
+    button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .status-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-base);
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 14px;
+      max-width: 85%;
+      line-height: 1.4;
+      font-size: 0.95rem;
+    }
+
+    .msg.support {
+      background: var(--accent-soft);
+      align-self: flex-start;
+    }
+
+    .msg.user {
+      background: #e9eef5;
+      align-self: flex-end;
+    }
+
+    .composer {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      flex: 1;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: #fff;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(44, 36, 32, 0.45);
-      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -800,991 +200,321 @@
       display: flex;
     }
 
-    .modal-card {
+    .modal {
       width: 100%;
-      max-width: 460px;
+      max-width: 420px;
       background: var(--surface);
-      border: 2px solid var(--border-gold);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-      box-shadow: var(--shadow);
-    }
-
-    .amount-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0;
-    }
-
-    .amount-btn {
-      padding: 10px 8px;
-      border-radius: var(--radius-sm);
+      border-radius: 20px;
+      padding: 20px;
       border: 1px solid var(--border);
-      background: var(--surface-soft);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--ink);
-      cursor: pointer;
-    }
-
-    .amount-btn.active {
-      background: var(--terracotta);
-      color: #fff;
-      border-color: transparent;
+      box-shadow: var(--shadow);
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
       background: var(--ink);
       color: #fff;
-      padding: 10px 15px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      box-shadow: var(--shadow);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
       opacity: 0;
-      transform: translateY(10px);
-      transition: all 0.2s ease;
-      z-index: 80;
       pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="bg-blobs" aria-hidden="true">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
+  <div class="wrap">
+    <section class="card">
+      <div class="header-top">
+        <span id="badge" class="pill"><span class="dot"></span><span id="badge-text">Online sam</span></span>
+        <div class="row" style="margin-top:0;">
+          <button type="button" id="btn-sr" class="lang-btn active">SR</button>
+          <button type="button" id="btn-en" class="lang-btn">EN</button>
+          <button type="button" id="btn-support">Znak zahvalnosti (RSD)</button>
+        </div>
+      </div>
+
+      <h1 id="title">Tiha Podrška</h1>
+      <p id="subtitle" class="subtitle">Anonimni, topli razgovor bez osude — neko ko te sluša.</p>
+
+      <div class="row">
+        <button type="button" class="status-btn active" data-status="online" id="st-online">Online sam</button>
+        <button type="button" class="status-btn" data-status="away15" id="st-away15">Vraćam se za 15 min</button>
+        <button type="button" class="status-btn" data-status="later" id="st-later">Odgovoriću u najkraćem roku</button>
+      </div>
+
+      <div id="status-desc" class="status-box">
+        Trenutno sam tu i mogu življe da ispratim razgovor. Piši slobodno, bez žurbe.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="margin-top:0; margin-bottom:12px;">
+        <button type="button" id="btn-sim">Simuliraj poruku</button>
+        <button type="button" id="btn-clear">Obriši razgovor</button>
+      </div>
+
+      <div id="chat-log" class="chat-log"></div>
+
+      <form id="chat-form" class="composer">
+        <input id="msg-input" type="text" placeholder="Napiši šta te tišti..." autocomplete="off" />
+        <button id="btn-send" type="submit" class="primary">Pošalji</button>
+      </form>
+    </section>
   </div>
 
-  <div class="page-shell">
-    <div class="outer-frame">
-      <div class="inner-frame">
-        <!-- Top Header -->
-        <header class="topbar">
-          <div class="brand-group">
-            <div class="brand-icon-wrap" aria-hidden="true">
-              <svg width="30" height="30" viewBox="0 0 36 36" fill="none">
-                <path d="M18 29.5C18 29.5 6.5 22.1 6.5 13.4C6.5 9.8 9.3 7 12.7 7C15 7 17 8.2 18 10.1C19 8.2 21 7 23.3 7C26.7 7 29.5 9.8 29.5 13.4C29.5 22.1 18 29.5 18 29.5Z" fill="#c96a4b"/>
-                <path d="M12.5 11.5C11.2 11.5 10.2 12.5 10.2 13.8" stroke="#fffdfb" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div>
-              <h1 class="brand-title font-hand" id="t-title">Tiha Podrška</h1>
-              <p class="brand-subtitle" id="t-subtitle">Anonimni, topli razgovor bez osude — neko ko te sluša.</p>
-            </div>
-          </div>
-
-          <div class="topbar-controls">
-            <span id="statusBadge" class="status-pill status-online">
-              <span class="status-dot"></span>
-              <span id="statusBadgeText">Online sam</span>
-            </span>
-
-            <div class="status-switcher" role="group" aria-label="Status">
-              <button type="button" class="status-btn active" data-status="online" id="btnStOnline">Online sam</button>
-              <button type="button" class="status-btn" data-status="away" id="btnStAway">Vraćam se za 15 min</button>
-              <button type="button" class="status-btn" data-status="later" id="btnStLater">Odgovoriću u najkraćem roku</button>
-            </div>
-
-            <button type="button" class="btn btn-soft btn-sm" id="openSupportBtn">
-              <span id="t-support-btn">Znak zahvalnosti (RSD)</span>
-            </button>
-
-            <div class="lang-switch" role="group" aria-label="Language">
-              <button type="button" class="lang-btn active" data-lang="sr">SR</button>
-              <button type="button" class="lang-btn" data-lang="en">EN</button>
-            </div>
-          </div>
-        </header>
-
-        <!-- Status Description Banner -->
-        <div class="status-banner">
-          <div id="statusDescription">Trenutno sam tu i mogu življe da ispratim razgovor. Piši slobodno, bez žurbe.</div>
-          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
-            <button type="button" class="btn btn-sm btn-sage" id="simMsgBtn">
-              <span id="t-sim-btn">Simuliraj poruku (telefon)</span>
-            </button>
-            <button type="button" class="btn btn-sm" id="toggleSoundBtn">
-              <span id="t-sound-btn">Zvuk: UKLJUČEN</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Simulated Phone Notification Banner -->
-        <div id="phoneAlertBanner" class="phone-alert-banner" role="status" aria-live="polite">
-          <div>
-            <strong id="phoneAlertTitle" style="font-size:0.88rem; color:#4b3d7a;">Novo obaveštenje na telefonu</strong>
-            <div id="phoneAlertBody" style="font-size:0.82rem; color:var(--ink-muted);"></div>
-          </div>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-sm btn-primary" id="openAlertConvBtn">
-              <span id="t-open-alert">Otvori razgovor</span>
-            </button>
-            <button type="button" class="btn btn-sm" id="dismissAlertBtn">✕</button>
-          </div>
-        </div>
-
-        <!-- Main Grid -->
-        <div class="main-grid">
-          <!-- Left Sidebar -->
-          <aside class="sidebar">
-            <!-- Heart Hands Card -->
-            <div class="card card-framed heart-hands-box">
-              <svg width="136" height="92" viewBox="0 0 160 110" fill="none" aria-hidden="true">
-                <!-- Left hand -->
-                <path d="M12 68C24 64 38 66 52 74C60 79 67 82 74 80C78 79 79 75 75 72C69 68 61 65 55 60C50 56 52 50 58 52C66 55 75 61 82 67C85 70 89 67 86 63C79 55 68 48 58 44C53 42 55 36 61 38C70 42 80 49 88 56C91 59 95 56 92 52C85 44 74 37 64 33C60 31 62 26 67 28C77 32 88 40 96 49C100 54 98 63 92 67L78 88C68 92 53 91 38 86L10 82L12 68Z" fill="#f3b896" stroke="#c96a4b" stroke-width="2" stroke-linejoin="round"/>
-                <!-- Right hand -->
-                <path d="M148 68C136 64 122 66 108 74C100 79 93 82 86 80C82 79 81 75 85 72C91 68 99 65 105 60C110 56 108 50 102 52C94 55 85 61 78 67C75 70 71 67 74 63C81 55 92 48 102 44C107 42 105 36 99 38C90 42 80 49 72 56C69 59 65 56 68 52C75 44 86 37 96 33C100 31 98 26 93 28C83 32 72 40 64 49C60 54 62 63 68 67L82 88C92 92 107 91 122 86L150 82L148 68Z" fill="#f3b896" stroke="#c96a4b" stroke-width="2" stroke-linejoin="round"/>
-                <!-- Heart held in hands -->
-                <path d="M80 47C80 47 64 36.8 64 25.2C64 20.5 67.7 16.8 72.3 16.8C75.5 16.8 78.2 18.5 80 21.1C81.8 18.5 84.5 16.8 87.7 16.8C92.3 16.8 96 20.5 96 25.2C96 36.8 80 47 80 47Z" fill="#c96a4b"/>
-                <circle cx="71" cy="23.5" r="2.2" fill="#fde8da"/>
-              </svg>
-              <p class="heart-quote font-hand" id="t-heart-quote">Tu si, nisi sam/a u onome što nosiš.</p>
-              <p class="heart-caption" id="t-heart-caption">Ponekad je dovoljno da te neko stvarno sasluša.</p>
-            </div>
-
-            <!-- About Marina Card -->
-            <div class="card">
-              <h2 class="card-title font-hand" id="t-about-title">Ko je ovde?</h2>
-              <p class="marina-note" id="t-about-text">
-                Ja sam <strong>Marina</strong>. Spremna sam da te saslušam, razumem i budem ti topla, ljudska podrška kada ti treba da podeliš misli ili dilemu — bez osude i bez otkrivanja ličnih detalja.
-              </p>
-              <span class="marina-tag" id="t-about-tag">Ljudski razgovor • Bez psihoterapije</span>
-            </div>
-
-            <!-- Conversations Inbox -->
-            <div class="card">
-              <div class="inbox-header">
-                <h2 class="card-title font-hand" style="margin:0;" id="t-inbox-title">Razgovori</h2>
-                <button type="button" class="btn btn-sm btn-soft" id="newConvBtn">
-                  <span id="t-new-conv">+ Novi</span>
-                </button>
-              </div>
-              <div id="convList" class="conv-list"></div>
-            </div>
-          </aside>
-
-          <!-- Right Chat Panel -->
-          <section class="chat-panel" aria-label="Anonimni razgovor">
-            <div class="chat-header">
-              <div>
-                <div style="font-size:0.88rem; font-weight:700;" id="activeConvHeaderTitle">Anonimni gost</div>
-                <div style="font-size:0.77rem; color:var(--ink-muted);" id="activeConvHeaderSub">Šifra sesije za nastavak razgovora</div>
-              </div>
-              <div class="role-toggle" role="group" aria-label="Uloga u četu">
-                <button type="button" class="role-btn active" data-role="visitor" id="roleVisitorBtn">Posetilac</button>
-                <button type="button" class="role-btn" data-role="marina" id="roleMarinaBtn">Ja (Marina odgovaram)</button>
-              </div>
-            </div>
-
-            <!-- Save / Continue / Reset Toolbar -->
-            <div class="chat-toolbar">
-              <div class="toolbar-group">
-                <span class="session-code-box">
-                  <span id="t-code-label">Šifra:</span> <strong id="sessionCodeValue">TIHA-104</strong>
-                </span>
-                <input type="text" class="input" id="loadCodeInput" style="width:128px; padding:5px 9px; font-size:0.78rem;" placeholder="Šifra..." />
-                <button type="button" class="btn btn-sm" id="loadCodeBtn"><span id="t-load-btn">Nastavi</span></button>
-              </div>
-
-              <div class="toolbar-group">
-                <button type="button" class="btn btn-sm btn-sage" id="saveChatBtn"><span id="t-save-btn">Sačuvaj</span></button>
-                <button type="button" class="btn btn-sm" id="downloadTxtBtn"><span id="t-txt-btn">.TXT</span></button>
-                <button type="button" class="btn btn-sm btn-danger-soft" id="resetChatBtn"><span id="t-reset-btn">Obriši / ispočetka</span></button>
-              </div>
-            </div>
-
-            <!-- Entry / Mood Box -->
-            <div class="entry-box" id="entryBox">
-              <h2 class="entry-hand-title font-hand" id="t-entry-title">Kako se trenutno osećaš?</h2>
-              <div class="mood-row" id="moodRow">
-                <button type="button" class="mood-chip active" data-mood="listen" id="moodListen">Samo da me neko sasluša</button>
-                <button type="button" class="mood-chip" data-mood="heavy" id="moodHeavy">Teško mi je</button>
-                <button type="button" class="mood-chip" data-mood="angle" id="moodAngle">Treba mi drugi ugao</button>
-                <button type="button" class="mood-chip" data-mood="stressed" id="moodStressed">Zbunjeno / pod stresom</button>
-              </div>
-
-              <div class="entry-fields">
-                <input type="text" class="input" id="nicknameInput" maxlength="28" placeholder="Nadimak (opciono)" />
-                <input type="text" class="input" id="firstThoughtInput" placeholder="Prva misao koju želiš da podeliš..." />
-              </div>
-
-              <p class="disclaimer-line" id="t-disclaimer">
-                Napomena: Ovo je poverljiv, ljudski razgovor i podrška, a ne licencirana psihoterapija ili krizna služba. Ako si u hitnoj krizi, pozovi Centar Srce: <strong>0800 300 303</strong> (Srbija).
-              </p>
-            </div>
-
-            <!-- Messages Stream -->
-            <div class="messages-area" id="messagesArea"></div>
-
-            <!-- Quick Starters -->
-            <div class="quick-prompts" id="quickPrompts"></div>
-
-            <!-- Composer -->
-            <form class="composer" id="composerForm">
-              <textarea class="textarea" id="messageInput" rows="2" placeholder="Napiši poruku..."></textarea>
-              <button type="submit" class="btn btn-primary" id="sendBtn">
-                <span id="t-send-btn">Pošalji</span>
-              </button>
-            </form>
-          </section>
-        </div>
-
-        <!-- Footer -->
-        <footer class="page-footer">
-          <div id="t-footer-note">Bez pravog imena, adrese ili telefona — čuvamo privatnost i mir.</div>
-          <div style="display:flex; align-items:center; gap:10px;">
-            <span id="t-support-footer">Želiš da ostaviš mali znak zahvalnosti?</span>
-            <button type="button" class="btn btn-sm btn-soft" id="openSupportFooterBtn">
-              <span id="t-support-btn-2">Podrži u dinarima (RSD)</span>
-            </button>
-          </div>
-        </footer>
+  <div id="support-modal" class="modal-backdrop" aria-hidden="true">
+    <div class="modal">
+      <h2 id="modal-title" style="margin-top:0;">Znak zahvalnosti (RSD)</h2>
+      <p id="modal-desc" class="subtitle">Podrška je potpuno dobrovoljna i ne utiče na razgovor.</p>
+      <div class="row">
+        <button type="button" class="amt-btn active" data-amt="500">500 RSD</button>
+        <button type="button" class="amt-btn" data-amt="1000">1.000 RSD</button>
+        <button type="button" class="amt-btn" data-amt="2000">2.000 RSD</button>
+      </div>
+      <div class="row">
+        <input id="custom-amt" type="number" min="1" placeholder="Drugi iznos u RSD" />
+      </div>
+      <div class="row" style="justify-content:flex-end;">
+        <button type="button" id="btn-cancel">Zatvori</button>
+        <button type="button" id="btn-confirm" class="primary">Potvrdi</button>
       </div>
     </div>
   </div>
 
-  <!-- Support / Donation Modal (RSD only, ready for future wallet/link) -->
-  <div class="modal-backdrop" id="supportModal" role="dialog" aria-modal="true" aria-labelledby="supportModalTitle">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
-        <h3 class="font-hand" id="supportModalTitle" style="margin:0; font-size:1.85rem; color:var(--terracotta-dark);">
-          Znak zahvalnosti (RSD)
-        </h3>
-        <button type="button" class="btn btn-sm" id="closeSupportBtn">✕</button>
-      </div>
-      <p style="font-size:0.86rem; color:var(--ink-muted); margin:8px 0 0;" id="t-support-desc">
-        Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, izaberi iznos:
-      </p>
-
-      <div class="amount-grid">
-        <button type="button" class="amount-btn active" data-rsd="300">300 RSD</button>
-        <button type="button" class="amount-btn" data-rsd="500">500 RSD</button>
-        <button type="button" class="amount-btn" data-rsd="1000">1.000 RSD</button>
-      </div>
-
-      <input type="number" min="50" step="50" class="input" id="customRsdInput" placeholder="Drugi iznos u RSD (npr. 750)" />
-
-      <p style="font-size:0.78rem; color:var(--ink-soft); margin:10px 0 14px;" id="t-support-wallet-note">
-        Veza ka novčaniku ili načinu uplate u dinarima biće povezana naknadno, tako da osetljivi podaci ne ostaju na stranici.
-      </p>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
-        <button type="button" class="btn" id="cancelSupportBtn"><span id="t-cancel-btn">Zatvori</span></button>
-        <button type="button" class="btn btn-primary" id="confirmSupportBtn"><span id="t-confirm-support">Pripremi iznos</span></button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast"></div>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'tiha_podrska_state_v1';
+      const state = {
+        lang: "sr",
+        status: "online",
+        selectedAmt: 500,
+        messages: [
+          {
+            from: "support",
+            textSr: "Zdravo. Ovde možeš da podeliš misli svojim tempom, bez žurbe.",
+            textEn: "Hello. You can share what is on your mind at your own pace, without rush."
+          }
+        ]
+      };
 
-      const I18N = {
+      const texts = {
         sr: {
-          title: 'Tiha Podrška',
-          subtitle: 'Anonimni, topli razgovor bez osude — neko ko te sluša.',
-          stOnline: 'Online sam',
-          stAway: 'Vraćam se za 15 min',
-          stLater: 'Odgovoriću u najkraćem roku',
-          descOnline: 'Trenutno sam tu i mogu življe da ispratim razgovor. Piši slobodno, bez žurbe.',
-          descAway: 'Kratka pauza oko 15 minuta — možeš da ostaviš poruku, vraćam se čim budem mogla.',
-          descLater: 'Trenutno imam svoje obaveze — poruka te čeka i odgovoriću u najkraćem roku.',
-          supportBtn: 'Znak zahvalnosti (RSD)',
-          supportBtn2: 'Podrži u dinarima (RSD)',
-          simBtn: 'Simuliraj poruku (telefon)',
-          soundOn: 'Zvuk: UKLJUČEN',
-          soundOff: 'Zvuk: ISKLJUČEN',
-          alertTitle: 'Novo obaveštenje na telefonu',
-          openAlert: 'Otvori razgovor',
-          heartQuote: 'Tu si, nisi sam/a u onome što nosiš.',
-          heartCaption: 'Ponekad je dovoljno da te neko stvarno sasluša.',
-          aboutTitle: 'Ko je ovde?',
-          aboutText: 'Ja sam <strong>Marina</strong>. Spremna sam da te saslušam, razumem i budem ti topla, ljudska podrška kada ti treba da podeliš misli ili dilemu — bez osude i bez otkrivanja ličnih detalja.',
-          aboutTag: 'Ljudski razgovor • Bez psihoterapije',
-          inboxTitle: 'Razgovori',
-          newConv: '+ Novi',
-          roleVisitor: 'Posetilac',
-          roleMarina: 'Ja (Marina odgovaram)',
-          codeLabel: 'Šifra:',
-          codePlaceholder: 'Šifra...',
-          loadBtn: 'Nastavi',
-          saveBtn: 'Sačuvaj',
-          txtBtn: '.TXT',
-          resetBtn: 'Obriši / ispočetka',
-          entryTitle: 'Kako se trenutno osećaš?',
-          moodListen: 'Samo da me neko sasluša',
-          moodHeavy: 'Teško mi je',
-          moodAngle: 'Treba mi drugi ugao',
-          moodStressed: 'Zbunjeno / pod stresom',
-          nickPlaceholder: 'Nadimak (opciono)',
-          firstThoughtPlaceholder: 'Prva misao koju želiš da podeliš...',
-          disclaimer: 'Napomena: Ovo je poverljiv, ljudski razgovor i podrška, a ne licencirana psihoterapija ili krizna služba. Ako si u hitnoj krizi, pozovi Centar Srce: <strong>0800 300 303</strong> (Srbija).',
-          msgPlaceholderVisitor: 'Napiši anonimnu poruku...',
-          msgPlaceholderMarina: 'Napiši odgovor kao Marina...',
-          sendBtn: 'Pošalji',
-          footerNote: 'Bez pravog imena, adrese ili telefona — čuvamo privatnost i mir.',
-          supportFooter: 'Želiš da ostaviš mali znak zahvalnosti?',
-          supportModalTitle: 'Znak zahvalnosti (RSD)',
-          supportDesc: 'Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, izaberi iznos:',
-          customRsdPlaceholder: 'Drugi iznos u RSD (npr. 750)',
-          supportWalletNote: 'Veza ka novčaniku ili načinu uplate u dinarima biće povezana naknadno, tako da osetljivi podaci ne ostaju na stranici.',
-          cancelBtn: 'Zatvori',
-          confirmSupport: 'Pripremi iznos',
-          anonGuest: 'Anonimni gost',
-          marinaName: 'Marina',
-          unreadBadge: 'Novo',
-          quickPrompts: [
-            'Samo mi treba da izbacim sve što me tišti.',
-            'Imam dilemu i ne znam šta je najpametnije.',
-            'Osećam se iscrpljeno i pod pritiskom.',
-            'Hvala što me slušaš.'
-          ],
-          welcomeByMood: {
-            listen: 'Ćao, ovde Marina. Tu sam da te saslušam bez žurbe i bez osude. Šta ti je trenutno na duši?',
-            heavy: 'Žao mi je što ti je sada teško. Ne moraš sve da spakuješ u jednu rečenicu — kreni odatle gde te najviše pritiska.',
-            angle: 'Drago mi je da si tu. Pomoći ću ti da sagledaš situaciju i iz drugog ugla, polako i razumno.',
-            stressed: 'Kad se mnogo toga skupi, lako se čovek zbuni. Udahni, napiši šta se dešava, pa ćemo raspetljati jedno po jedno.'
-          },
-          simSamples: [
-            { nick: 'TihoJutro', text: 'Ćao Marina, već danima vrtim jednu odluku u glavi i nikako da prelomim.' },
-            { nick: 'Putnik', text: 'Nisam ni za kakav veliki savet, samo mi znači da neko sasluša šta me muči.' },
-            { nick: 'Gost_27', text: 'Previše obaveza i umora u poslednje vreme, nekako sam na ivici.' }
-          ],
-          toastSaved: 'Razgovor je sačuvan pod šifrom: ',
-          toastLoaded: 'Učitan razgovor: ',
-          toastNotFound: 'Nije pronađen razgovor sa tom šifrom.',
-          toastResetConfirm: 'Klikni još jednom „Obriši / ispočetka“ za trajno brisanje ovog razgovora.',
-          toastResetDone: 'Razgovor je obrisan i započet ispočetka.',
-          toastSupportReady: 'Izabran znak zahvalnosti: '
+          title: "Tiha Podrška",
+          subtitle: "Anonimni, topli razgovor bez osude — neko ko te sluša.",
+          supportBtn: "Znak zahvalnosti (RSD)",
+          stOnline: "Online sam",
+          stAway15: "Vraćam se za 15 min",
+          stLater: "Odgovoriću u najkraćem roku",
+          descOnline: "Trenutno sam tu i mogu življe da ispratim razgovor. Piši slobodno, bez žurbe.",
+          descAway15: "Kratka pauza od oko 15 minuta. Slobodno ostavi poruku — čim se vratim, odgovaram.",
+          descLater: "Trenutno nisam stalno na vezi, ali ću pročitati tvoju poruku i odgovoriti čim budem mogla.",
+          simBtn: "Simuliraj poruku",
+          clearBtn: "Obriši razgovor",
+          placeholder: "Napiši šta te tišti...",
+          sendBtn: "Pošalji",
+          modalTitle: "Znak zahvalnosti (RSD)",
+          modalDesc: "Podrška je potpuno dobrovoljna i ne utiče na razgovor.",
+          customPlaceholder: "Drugi iznos u RSD",
+          cancelBtn: "Zatvori",
+          confirmBtn: "Potvrdi",
+          toastSent: "Poruka je dodata u pregled razgovora.",
+          toastThanks: "Hvala na podršci: "
         },
         en: {
-          title: 'Quiet Support',
-          subtitle: 'Anonymous, warm conversation without judgment — someone who listens.',
-          stOnline: 'Online now',
-          stAway: 'Back in 15 min',
-          stLater: 'Will reply as soon as possible',
-          descOnline: 'I am here right now and can follow the chat more closely. Write freely at your own pace.',
-          descAway: 'Taking a short ~15-minute break — feel free to leave a message, I will be right back.',
-          descLater: 'I am attending to daily responsibilities right now — your message is safe and I will reply as soon as I can.',
-          supportBtn: 'Token of thanks (RSD)',
-          supportBtn2: 'Support in RSD',
-          simBtn: 'Simulate message (phone)',
-          soundOn: 'Sound: ON',
-          soundOff: 'Sound: OFF',
-          alertTitle: 'New phone notification',
-          openAlert: 'Open chat',
-          heartQuote: 'You are here, you are not alone in what you carry.',
-          heartCaption: 'Sometimes it helps just to have someone truly listen.',
-          aboutTitle: 'Who’s here?',
-          aboutText: 'I’m <strong>Marina</strong>. I’m here to listen, understand, and offer warm, human support whenever you need to share a thought or dilemma — without judgment and without sharing personal details.',
-          aboutTag: 'Human conversation • Not psychotherapy',
-          inboxTitle: 'Conversations',
-          newConv: '+ New',
-          roleVisitor: 'Visitor',
-          roleMarina: 'Me (Marina replying)',
-          codeLabel: 'Code:',
-          codePlaceholder: 'Code...',
-          loadBtn: 'Continue',
-          saveBtn: 'Save',
-          txtBtn: '.TXT',
-          resetBtn: 'Delete / start over',
-          entryTitle: 'How are you feeling right now?',
-          moodListen: 'Just need someone to listen',
-          moodHeavy: 'It feels heavy',
-          moodAngle: 'Need another perspective',
-          moodStressed: 'Confused / stressed',
-          nickPlaceholder: 'Nickname (optional)',
-          firstThoughtPlaceholder: 'First thought you want to share...',
-          disclaimer: 'Note: This is a confidential, human conversation and support space, not licensed psychotherapy or a crisis service. If you are in urgent crisis, reach out to local emergency/crisis support.',
-          msgPlaceholderVisitor: 'Write an anonymous message...',
-          msgPlaceholderMarina: 'Write a reply as Marina...',
-          sendBtn: 'Send',
-          footerNote: 'No real name, address, or phone number needed — protecting privacy and calm.',
-          supportFooter: 'Want to leave a small token of thanks?',
-          supportModalTitle: 'Token of thanks (RSD)',
-          supportDesc: 'Conversation is always open and free. If you would like to leave a voluntary contribution in dinars (RSD), pick an amount:',
-          customRsdPlaceholder: 'Custom amount in RSD (e.g. 750)',
-          supportWalletNote: 'Your wallet or RSD payment link will be connected later so sensitive data never stays on the page.',
-          cancelBtn: 'Close',
-          confirmSupport: 'Prepare amount',
-          anonGuest: 'Anonymous guest',
-          marinaName: 'Marina',
-          unreadBadge: 'New',
-          quickPrompts: [
-            'I just need to let out what’s weighing on me.',
-            'I have a dilemma and don’t know what’s best.',
-            'I feel drained and under pressure.',
-            'Thank you for listening.'
-          ],
-          welcomeByMood: {
-            listen: 'Hi, Marina here. I’m here to listen without rush or judgment. What’s on your mind right now?',
-            heavy: 'I’m sorry things feel heavy right now. No need to fit everything into one line — start where it presses most.',
-            angle: 'Glad you’re here. We can look at the situation from a calm, fresh angle together.',
-            stressed: 'When too much piles up at once, it’s easy to feel overwhelmed. Take a breath, share what’s going on, and we’ll take it step by step.'
-          },
-          simSamples: [
-            { nick: 'QuietMorning', text: 'Hi Marina, I’ve been turning a decision over for days and can’t seem to settle.' },
-            { nick: 'Wanderer', text: 'Not looking for a big lecture, it just helps to have someone hear what’s bothering me.' },
-            { nick: 'Guest_27', text: 'Lots of duties and fatigue lately, feeling a bit stretched thin.' }
-          ],
-          toastSaved: 'Conversation saved under code: ',
-          toastLoaded: 'Loaded conversation: ',
-          toastNotFound: 'No conversation found with that code.',
-          toastResetConfirm: 'Click „Delete / start over“ once more to permanently delete this chat.',
-          toastResetDone: 'Conversation deleted and started fresh.',
-          toastSupportReady: 'Selected token of thanks: '
+          title: "Quiet Support",
+          subtitle: "Anonymous, warm conversation without judgment — someone listening.",
+          supportBtn: "Token of thanks (RSD)",
+          stOnline: "Online",
+          stAway15: "Back in 15 min",
+          stLater: "Will reply shortly",
+          descOnline: "I am online right now and can follow along more closely. Write freely at your own pace.",
+          descAway15: "Taking a short ~15 minute break. Feel free to leave a message and I will reply right back.",
+          descLater: "Not continuously online at the moment, but I will read your message and reply as soon as possible.",
+          simBtn: "Simulate message",
+          clearBtn: "Clear chat",
+          placeholder: "Write what is on your mind...",
+          sendBtn: "Send",
+          modalTitle: "Token of thanks (RSD)",
+          modalDesc: "Support is completely voluntary and never affects conversation.",
+          customPlaceholder: "Custom amount in RSD",
+          cancelBtn: "Close",
+          confirmBtn: "Confirm",
+          toastSent: "Message added to chat preview.",
+          toastThanks: "Thank you for supporting: "
         }
       };
 
-      const MOOD_THEMES = {
-        listen: { accent: '#c96a4b', visitor: '#fde8da', marina: '#e6f2eb' },
-        heavy:  { accent: '#8c7db8', visitor: '#efecf9', marina: '#e6f2eb' },
-        angle:  { accent: '#5d8a72', visitor: '#e6f2eb', marina: '#fde8da' },
-        stressed:{ accent: '#c9862c', visitor: '#fdf1dc', marina: '#efecf9' }
-      };
+      const badge = document.getElementById("badge");
+      const badgeText = document.getElementById("badge-text");
+      const titleEl = document.getElementById("title");
+      const subtitleEl = document.getElementById("subtitle");
+      const supportBtn = document.getElementById("btn-support");
+      const stOnline = document.getElementById("st-online");
+      const stAway15 = document.getElementById("st-away15");
+      const stLater = document.getElementById("st-later");
+      const statusDesc = document.getElementById("status-desc");
+      const simBtn = document.getElementById("btn-sim");
+      const clearBtn = document.getElementById("btn-clear");
+      const chatLog = document.getElementById("chat-log");
+      const chatForm = document.getElementById("chat-form");
+      const msgInput = document.getElementById("msg-input");
+      const sendBtn = document.getElementById("btn-send");
+      const modal = document.getElementById("support-modal");
+      const modalTitle = document.getElementById("modal-title");
+      const modalDesc = document.getElementById("modal-desc");
+      const customAmt = document.getElementById("custom-amt");
+      const cancelBtn = document.getElementById("btn-cancel");
+      const confirmBtn = document.getElementById("btn-confirm");
+      const toastEl = document.getElementById("toast");
 
-      function nowTime() {
-        const d = new Date();
-        return d.toTimeString().slice(0, 5);
-      }
-
-      function randomCode() {
-        const num = Math.floor(100 + Math.random() * 900);
-        return 'TIHA-' + num;
-      }
-
-      function createDefaultState() {
-        return {
-          lang: 'sr',
-          status: 'online',
-          role: 'visitor',
-          soundEnabled: true,
-          activeConvId: 'conv-1',
-          resetArmed: false,
-          conversations: [
-            {
-              id: 'conv-1',
-              code: 'TIHA-104',
-              nickname: '',
-              mood: 'listen',
-              unread: false,
-              updatedAt: nowTime(),
-              messages: [
-                {
-                  sender: 'marina',
-                  text: I18N.sr.welcomeByMood.listen,
-                  time: nowTime()
-                }
-              ]
-            }
-          ]
-        };
-      }
-
-      let state = loadState();
-
-      function loadState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.conversations) && parsed.conversations.length > 0) {
-              return { ...createDefaultState(), ...parsed, resetArmed: false };
-            }
-          }
-        } catch (e) {}
-        return createDefaultState();
-      }
-
-      function persistState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, resetArmed: false }));
-        } catch (e) {}
-      }
-
-      function getActiveConv() {
-        return state.conversations.find(c => c.id === state.activeConvId) || state.conversations[0];
-      }
-
-      function playChime() {
-        if (!state.soundEnabled) return;
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (!AudioCtx) return;
-          const ctx = new AudioCtx();
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(660, ctx.currentTime);
-          osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.14);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.28);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.3);
-        } catch (e) {}
-      }
-
-      let toastTimer = null;
       function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toastEl.classList.remove("show"), 2200);
       }
 
-      function applyMoodTheme(mood) {
-        const t = MOOD_THEMES[mood] || MOOD_THEMES.listen;
-        document.documentElement.style.setProperty('--chat-accent', t.accent);
-        document.documentElement.style.setProperty('--chat-bubble-visitor', t.visitor);
-        document.documentElement.style.setProperty('--chat-bubble-marina', t.marina);
-      }
-
-      function renderAll() {
-        const dict = I18N[state.lang] || I18N.sr;
-        const conv = getActiveConv();
+      function render() {
+        const t = texts[state.lang];
         document.documentElement.lang = state.lang;
+        titleEl.textContent = t.title;
+        subtitleEl.textContent = t.subtitle;
+        supportBtn.textContent = t.supportBtn;
+        stOnline.textContent = t.stOnline;
+        stAway15.textContent = t.stAway15;
+        stLater.textContent = t.stLater;
+        simBtn.textContent = t.simBtn;
+        clearBtn.textContent = t.clearBtn;
+        msgInput.placeholder = t.placeholder;
+        sendBtn.textContent = t.sendBtn;
+        modalTitle.textContent = t.modalTitle;
+        modalDesc.textContent = t.modalDesc;
+        customAmt.placeholder = t.customPlaceholder;
+        cancelBtn.textContent = t.cancelBtn;
+        confirmBtn.textContent = t.confirmBtn;
 
-        document.getElementById('t-title').textContent = dict.title;
-        document.getElementById('t-subtitle').textContent = dict.subtitle;
-        document.getElementById('btnStOnline').textContent = dict.stOnline;
-        document.getElementById('btnStAway').textContent = dict.stAway;
-        document.getElementById('btnStLater').textContent = dict.stLater;
-        document.getElementById('t-support-btn').textContent = dict.supportBtn;
-        document.getElementById('t-support-btn-2').textContent = dict.supportBtn2;
-        document.getElementById('t-sim-btn').textContent = dict.simBtn;
-        document.getElementById('t-sound-btn').textContent = state.soundEnabled ? dict.soundOn : dict.soundOff;
-        document.getElementById('phoneAlertTitle').textContent = dict.alertTitle;
-        document.getElementById('t-open-alert').textContent = dict.openAlert;
+        document.getElementById("btn-sr").classList.toggle("active", state.lang === "sr");
+        document.getElementById("btn-en").classList.toggle("active", state.lang === "en");
 
-        document.getElementById('t-heart-quote').textContent = dict.heartQuote;
-        document.getElementById('t-heart-caption').textContent = dict.heartCaption;
-        document.getElementById('t-about-title').textContent = dict.aboutTitle;
-        document.getElementById('t-about-text').innerHTML = dict.aboutText;
-        document.getElementById('t-about-tag').textContent = dict.aboutTag;
-        document.getElementById('t-inbox-title').textContent = dict.inboxTitle;
-        document.getElementById('t-new-conv').textContent = dict.newConv;
+        document.querySelectorAll(".status-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.status === state.status);
+        });
 
-        document.getElementById('roleVisitorBtn').textContent = dict.roleVisitor;
-        document.getElementById('roleMarinaBtn').textContent = dict.roleMarina;
-        document.getElementById('t-code-label').textContent = dict.codeLabel;
-        document.getElementById('loadCodeInput').placeholder = dict.codePlaceholder;
-        document.getElementById('t-load-btn').textContent = dict.loadBtn;
-        document.getElementById('t-save-btn').textContent = dict.saveBtn;
-        document.getElementById('t-txt-btn').textContent = dict.txtBtn;
-        document.getElementById('t-reset-btn').textContent = dict.resetBtn;
-
-        document.getElementById('t-entry-title').textContent = dict.entryTitle;
-        document.getElementById('moodListen').textContent = dict.moodListen;
-        document.getElementById('moodHeavy').textContent = dict.moodHeavy;
-        document.getElementById('moodAngle').textContent = dict.moodAngle;
-        document.getElementById('moodStressed').textContent = dict.moodStressed;
-        document.getElementById('nicknameInput').placeholder = dict.nickPlaceholder;
-        document.getElementById('firstThoughtInput').placeholder = dict.firstThoughtPlaceholder;
-        document.getElementById('t-disclaimer').innerHTML = dict.disclaimer;
-
-        document.getElementById('t-send-btn').textContent = dict.sendBtn;
-        document.getElementById('messageInput').placeholder =
-          state.role === 'marina' ? dict.msgPlaceholderMarina : dict.msgPlaceholderVisitor;
-
-        document.getElementById('t-footer-note').textContent = dict.footerNote;
-        document.getElementById('t-support-footer').textContent = dict.supportFooter;
-        document.getElementById('supportModalTitle').textContent = dict.supportModalTitle;
-        document.getElementById('t-support-desc').textContent = dict.supportDesc;
-        document.getElementById('customRsdInput').placeholder = dict.customRsdPlaceholder;
-        document.getElementById('t-support-wallet-note').textContent = dict.supportWalletNote;
-        document.getElementById('t-cancel-btn').textContent = dict.cancelBtn;
-        document.getElementById('t-confirm-support').textContent = dict.confirmSupport;
-
-        // Status UI
-        const badge = document.getElementById('statusBadge');
-        const badgeText = document.getElementById('statusBadgeText');
-        const descEl = document.getElementById('statusDescription');
-        badge.className = 'status-pill';
-        if (state.status === 'online') {
-          badge.classList.add('status-online');
-          badgeText.textContent = dict.stOnline;
-          descEl.textContent = dict.descOnline;
-        } else if (state.status === 'away') {
-          badge.classList.add('status-away');
-          badgeText.textContent = dict.stAway;
-          descEl.textContent = dict.descAway;
+        badge.classList.toggle("away", state.status !== "online");
+        if (state.status === "online") {
+          badgeText.textContent = t.stOnline;
+          statusDesc.textContent = t.descOnline;
+        } else if (state.status === "away15") {
+          badgeText.textContent = t.stAway15;
+          statusDesc.textContent = t.descAway15;
         } else {
-          badge.classList.add('status-later');
-          badgeText.textContent = dict.stLater;
-          descEl.textContent = dict.descLater;
+          badgeText.textContent = t.stLater;
+          statusDesc.textContent = t.descLater;
         }
 
-        document.querySelectorAll('.status-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.status === state.status);
+        chatLog.innerHTML = "";
+        state.messages.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "msg " + (m.from === "user" ? "user" : "support");
+          div.textContent = m.text || (state.lang === "en" ? m.textEn : m.textSr);
+          chatLog.appendChild(div);
         });
-        document.querySelectorAll('.lang-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.lang === state.lang);
-        });
-        document.querySelectorAll('.role-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.role === state.role);
-        });
-        document.querySelectorAll('.mood-chip').forEach(chip => {
-          chip.classList.toggle('active', chip.dataset.mood === conv.mood);
-        });
-
-        applyMoodTheme(conv.mood);
-
-        // Active conversation header & code
-        const displayNick = conv.nickname && conv.nickname.trim() ? conv.nickname.trim() : dict.anonGuest;
-        document.getElementById('activeConvHeaderTitle').textContent = displayNick;
-        document.getElementById('activeConvHeaderSub').textContent =
-          (state.lang === 'sr' ? 'Aktivna sesija • ' : 'Active session • ') + conv.code;
-        document.getElementById('sessionCodeValue').textContent = conv.code;
-        document.getElementById('nicknameInput').value = conv.nickname || '';
-
-        // Inbox list
-        const convList = document.getElementById('convList');
-        convList.innerHTML = '';
-        state.conversations.forEach(item => {
-          const itemBtn = document.createElement('button');
-          itemBtn.type = 'button';
-          itemBtn.className = 'conv-item' + (item.id === conv.id ? ' active' : '');
-          const label = item.nickname && item.nickname.trim() ? item.nickname.trim() : dict.anonGuest;
-          const lastMsg = item.messages[item.messages.length - 1];
-          const previewText = lastMsg ? lastMsg.text : '';
-          itemBtn.innerHTML = `
-            <div class="conv-top">
-              <span>${escapeHtml(label)}</span>
-              ${item.unread ? `<span class="unread-badge">${dict.unreadBadge}</span>` : ''}
-            </div>
-            <div class="conv-meta">
-              <span>${escapeHtml(item.code)}</span>
-              <span>${escapeHtml(item.updatedAt || '')}</span>
-            </div>
-            <div class="conv-preview">${escapeHtml(previewText)}</div>
-          `;
-          itemBtn.addEventListener('click', () => {
-            item.unread = false;
-            state.activeConvId = item.id;
-            state.resetArmed = false;
-            persistState();
-            renderAll();
-          });
-          convList.appendChild(itemBtn);
-        });
-
-        // Messages stream
-        const msgArea = document.getElementById('messagesArea');
-        msgArea.innerHTML = '';
-        conv.messages.forEach(m => {
-          const row = document.createElement('div');
-          row.className = 'msg-row ' + (m.sender === 'marina' ? 'marina' : 'visitor');
-          const author = m.sender === 'marina' ? dict.marinaName : displayNick;
-          row.innerHTML = `
-            <div class="msg-meta">${escapeHtml(author)} • ${escapeHtml(m.time || '')}</div>
-            <div class="msg-bubble">${escapeHtml(m.text)}</div>
-          `;
-          msgArea.appendChild(row);
-        });
-        msgArea.scrollTop = msgArea.scrollHeight;
-
-        // Quick prompts
-        const qpContainer = document.getElementById('quickPrompts');
-        qpContainer.innerHTML = '';
-        dict.quickPrompts.forEach(qText => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'quick-chip';
-          chip.textContent = qText;
-          chip.addEventListener('click', () => {
-            const inp = document.getElementById('messageInput');
-            inp.value = qText;
-            inp.focus();
-          });
-          qpContainer.appendChild(chip);
-        });
+        chatLog.scrollTop = chatLog.scrollHeight;
       }
 
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
+      document.getElementById("btn-sr").addEventListener("click", () => {
+        state.lang = "sr";
+        render();
+      });
 
-      function appendMessage(conv, sender, text) {
-        const clean = String(text || '').trim();
-        if (!clean) return;
-        conv.messages.push({
-          sender,
-          text: clean,
-          time: nowTime()
-        });
-        conv.updatedAt = nowTime();
-        if (sender === 'visitor' && state.role !== 'marina') {
-          // keep clean
-        }
-        persistState();
-        renderAll();
-      }
+      document.getElementById("btn-en").addEventListener("click", () => {
+        state.lang = "en";
+        render();
+      });
 
-      // Event Listeners
-      document.querySelectorAll('.status-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
+      document.querySelectorAll(".status-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
           state.status = btn.dataset.status;
-          persistState();
-          renderAll();
+          render();
         });
       });
 
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.lang = btn.dataset.lang;
-          persistState();
-          renderAll();
+      simBtn.addEventListener("click", () => {
+        state.messages.push({
+          from: "user",
+          text: state.lang === "en"
+            ? "Hi, I just needed a calm place to write a few thoughts today."
+            : "Ćao, samo mi je trebalo mirno mesto da napišem par misli danas."
         });
+        state.messages.push({
+          from: "support",
+          text: state.lang === "en"
+            ? "I hear you. Take your time — what feels heaviest right now?"
+            : "Tu sam i slušam te. Uzmi koliko god ti treba vremena — šta te trenutno najviše pritiska?"
+        });
+        render();
       });
 
-      document.querySelectorAll('.role-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          state.role = btn.dataset.role;
-          if (state.role === 'marina') {
-            getActiveConv().unread = false;
+      clearBtn.addEventListener("click", () => {
+        state.messages = [
+          {
+            from: "support",
+            textSr: "Zdravo. Ovde možeš da podeliš misli svojim tempom, bez žurbe.",
+            textEn: "Hello. You can share what is on your mind at your own pace, without rush."
           }
-          persistState();
-          renderAll();
-        });
+        ];
+        render();
       });
 
-      document.querySelectorAll('.mood-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          const conv = getActiveConv();
-          const dict = I18N[state.lang] || I18N.sr;
-          conv.mood = chip.dataset.mood;
-          if (conv.messages.length === 1 && conv.messages[0].sender === 'marina') {
-            conv.messages[0].text = dict.welcomeByMood[conv.mood] || dict.welcomeByMood.listen;
-          }
-          persistState();
-          renderAll();
-        });
-      });
-
-      document.getElementById('nicknameInput').addEventListener('input', (e) => {
-        const conv = getActiveConv();
-        conv.nickname = e.target.value;
-        persistState();
-        renderAll();
-      });
-
-      document.getElementById('firstThoughtInput').addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          const val = e.target.value.trim();
-          if (!val) return;
-          appendMessage(getActiveConv(), 'visitor', val);
-          e.target.value = '';
-        }
-      });
-
-      document.getElementById('composerForm').addEventListener('submit', (e) => {
+      chatForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const inp = document.getElementById('messageInput');
-        const text = inp.value.trim();
-        if (!text) return;
-        const conv = getActiveConv();
-        appendMessage(conv, state.role === 'marina' ? 'marina' : 'visitor', text);
-        inp.value = '';
-        inp.focus();
+        const val = msgInput.value.trim();
+        if (!val) return;
+        state.messages.push({ from: "user", text: val });
+        msgInput.value = "";
+        render();
+        showToast(texts[state.lang].toastSent);
       });
 
-      // New conversation
-      document.getElementById('newConvBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const id = 'conv-' + Date.now();
-        const newConv = {
-          id,
-          code: randomCode(),
-          nickname: '',
-          mood: 'listen',
-          unread: false,
-          updatedAt: nowTime(),
-          messages: [
-            { sender: 'marina', text: dict.welcomeByMood.listen, time: nowTime() }
-          ]
-        };
-        state.conversations.unshift(newConv);
-        state.activeConvId = id;
-        state.resetArmed = false;
-        persistState();
-        renderAll();
+      supportBtn.addEventListener("click", () => {
+        modal.classList.add("open");
       });
 
-      // Save & Load by code
-      document.getElementById('saveChatBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const conv = getActiveConv();
-        persistState();
-        showToast(dict.toastSaved + conv.code);
+      cancelBtn.addEventListener("click", () => {
+        modal.classList.remove("open");
       });
 
-      document.getElementById('loadCodeBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const codeVal = document.getElementById('loadCodeInput').value.trim().toUpperCase();
-        if (!codeVal) return;
-        const found = state.conversations.find(c => c.code.toUpperCase() === codeVal);
-        if (found) {
-          found.unread = false;
-          state.activeConvId = found.id;
-          persistState();
-          renderAll();
-          showToast(dict.toastLoaded + found.code);
-        } else {
-          showToast(dict.toastNotFound);
-        }
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.classList.remove("open");
       });
 
-      // Download .TXT
-      document.getElementById('downloadTxtBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const conv = getActiveConv();
-        const who = conv.nickname && conv.nickname.trim() ? conv.nickname.trim() : dict.anonGuest;
-        const lines = [
-          `${dict.title} — ${conv.code}`,
-          `${who} (${conv.updatedAt})`,
-          '----------------------------------------',
-          ...conv.messages.map(m => `[${m.time}] ${m.sender === 'marina' ? dict.marinaName : who}: ${m.text}`)
-        ];
-        const blob = new Blob([lines.join('
-')], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${conv.code.toLowerCase()}.txt`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
-
-      // Delete / Start over (2-step confirmation)
-      document.getElementById('resetChatBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        if (!state.resetArmed) {
-          state.resetArmed = true;
-          showToast(dict.toastResetConfirm);
-          return;
-        }
-        const conv = getActiveConv();
-        conv.messages = [
-          { sender: 'marina', text: dict.welcomeByMood[conv.mood] || dict.welcomeByMood.listen, time: nowTime() }
-        ];
-        conv.updatedAt = nowTime();
-        conv.unread = false;
-        state.resetArmed = false;
-        persistState();
-        renderAll();
-        showToast(dict.toastResetDone);
-      });
-
-      // Simulate incoming message & phone notification
-      let lastAlertConvId = null;
-      document.getElementById('simMsgBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const sample = dict.simSamples[Math.floor(Math.random() * dict.simSamples.length)];
-        const newId = 'conv-' + Date.now();
-        const newConv = {
-          id: newId,
-          code: randomCode(),
-          nickname: sample.nick,
-          mood: 'listen',
-          unread: true,
-          updatedAt: nowTime(),
-          messages: [
-            { sender: 'marina', text: dict.welcomeByMood.listen, time: nowTime() },
-            { sender: 'visitor', text: sample.text, time: nowTime() }
-          ]
-        };
-        state.conversations.unshift(newConv);
-        lastAlertConvId = newId;
-        persistState();
-        renderAll();
-        playChime();
-
-        const banner = document.getElementById('phoneAlertBanner');
-        document.getElementById('phoneAlertBody').textContent = `${sample.nick} (${newConv.code}): "${sample.text}"`;
-        banner.classList.add('visible');
-      });
-
-      document.getElementById('openAlertConvBtn').addEventListener('click', () => {
-        if (lastAlertConvId) {
-          const target = state.conversations.find(c => c.id === lastAlertConvId);
-          if (target) {
-            target.unread = false;
-            state.activeConvId = target.id;
-            state.role = 'marina';
-            persistState();
-            renderAll();
-          }
-        }
-        document.getElementById('phoneAlertBanner').classList.remove('visible');
-      });
-
-      document.getElementById('dismissAlertBtn').addEventListener('click', () => {
-        document.getElementById('phoneAlertBanner').classList.remove('visible');
-      });
-
-      document.getElementById('toggleSoundBtn').addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        persistState();
-        renderAll();
-      });
-
-      // Support Modal (RSD only)
-      const supportModal = document.getElementById('supportModal');
-      let selectedRsd = 300;
-
-      function openSupportModal() {
-        supportModal.classList.add('open');
-      }
-      function closeSupportModal() {
-        supportModal.classList.remove('open');
-      }
-
-      document.getElementById('openSupportBtn').addEventListener('click', openSupportModal);
-      document.getElementById('openSupportFooterBtn').addEventListener('click', openSupportModal);
-      document.getElementById('closeSupportBtn').addEventListener('click', closeSupportModal);
-      document.getElementById('cancelSupportBtn').addEventListener('click', closeSupportModal);
-      supportModal.addEventListener('click', (e) => {
-        if (e.target === supportModal) closeSupportModal();
-      });
-
-      document.querySelectorAll('.amount-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedRsd = Number(btn.dataset.rsd);
-          document.getElementById('customRsdInput').value = '';
+      document.querySelectorAll(".amt-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".amt-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.selectedAmt = Number(btn.dataset.amt);
+          customAmt.value = "";
         });
       });
 
-      document.getElementById('confirmSupportBtn').addEventListener('click', () => {
-        const dict = I18N[state.lang] || I18N.sr;
-        const customVal = Number(document.getElementById('customRsdInput').value);
-        const amount = customVal > 0 ? customVal : selectedRsd;
-        closeSupportModal();
-        showToast(dict.toastSupportReady + amount.toLocaleString('sr-RS') + ' RSD');
+      confirmBtn.addEventListener("click", () => {
+        const finalAmt = Number(customAmt.value) > 0 ? Number(customAmt.value) : state.selectedAmt;
+        modal.classList.remove("open");
+        showToast(texts[state.lang].toastThanks + finalAmt + " RSD");
       });
-document.addEventListener('touchend', function(e) { const btn = e.target.closest('button, [role="button"], .status-btn, .lang-btn'); if (btn) { e.preventDefault(); btn.click(); } }, { passive: false });
-      renderAll();
+
+      render();
     })();
   </script>
 </body>
