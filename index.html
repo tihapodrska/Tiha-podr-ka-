@@ -842,7 +842,36 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
-    }
+    @media (max-width: 640px) {
+  .page-shell {
+    margin: 10px auto 24px;
+    padding: 0 8px;
+  }
+
+  .inner-frame {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 12px;
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .heart-hands-box svg {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .heart-quote,
+  .heart-caption,
+  .marina-note,
+  .brand-title,
+  .card-title {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
   </style>
 </head>
 <body>
