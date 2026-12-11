@@ -225,6 +225,7 @@
 
     .status-switcher {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -538,6 +539,7 @@
 
     .role-toggle {
       display: inline-flex;
+      flex-wrap: wrap;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
@@ -842,36 +844,30 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
-    @media (max-width: 640px) {
-  .page-shell {
-    margin: 10px auto 24px;
-    padding: 0 8px;
-  }
+    }
 
-  .inner-frame {
-    padding: 12px;
-  }
+    html, body, .page-shell, .outer-frame, .inner-frame, .main-grid, .sidebar, .chat-panel, .card {
+      max-width: 100% !important;
+      overflow-x: clip;
+    }
 
-  .card {
-    padding: 12px;
-    max-width: 100%;
-    overflow-wrap: break-word;
-    word-wrap: break-word;
-  }
+    .topbar, .topbar-controls, .status-banner, .chat-header, .chat-toolbar, .entry-fields, .composer, .page-footer {
+      max-width: 100%;
+    }
 
-  .heart-hands-box svg {
-    max-width: 100%;
-    height: auto;
-  }
+    .topbar-controls, .status-switcher, .role-toggle, .toolbar-group {
+      flex-wrap: wrap;
+    }
 
-  .heart-quote,
-  .heart-caption,
-  .marina-note,
-  .brand-title,
-  .card-title {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-  }
+    .heart-hands-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .heart-quote, .heart-caption, .marina-note, .brand-title, .card-title, .msg-bubble, .conv-preview {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
   </style>
 </head>
 <body>
@@ -1087,6 +1083,7 @@
   <script>
     (function () {
       const STORAGE_KEY = 'tiha_podrska_state_v1';
+      const MARINA_PIN = 'andja1107';
 
       const I18N = {
         sr: {
@@ -1164,7 +1161,9 @@
           toastNotFound: 'Nije pronađen razgovor sa tom šifrom.',
           toastResetConfirm: 'Klikni još jednom „Obriši / ispočetka“ za trajno brisanje ovog razgovora.',
           toastResetDone: 'Razgovor je obrisan i započet ispočetka.',
-          toastSupportReady: 'Izabran znak zahvalnosti: '
+          toastSupportReady: 'Izabran znak zahvalnosti: ',
+          pinPrompt: 'Unesi PIN za režim Marina:',
+          pinWrong: 'Pogrešan PIN.'
         },
         en: {
           title: 'Quiet Support',
@@ -1241,7 +1240,9 @@
           toastNotFound: 'No conversation found with that code.',
           toastResetConfirm: 'Click „Delete / start over“ once more to permanently delete this chat.',
           toastResetDone: 'Conversation deleted and started fresh.',
-          toastSupportReady: 'Selected token of thanks: '
+          toastSupportReady: 'Selected token of thanks: ',
+          pinPrompt: 'Enter PIN for Marina mode:',
+          pinWrong: 'Incorrect PIN.'
         }
       };
 
@@ -1291,6 +1292,9 @@
       }
 
       let state = loadState();
+      if (state.role === 'marina') {
+        state.role = 'visitor';
+      }
 
       function loadState() {
         try {
@@ -1307,7 +1311,7 @@
 
       function persistState() {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, resetArmed: false }));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, role: 'visitor', resetArmed: false }));
         } catch (e) {}
       }
 
@@ -1546,11 +1550,19 @@
 
       document.querySelectorAll('.role-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.role = btn.dataset.role;
+          const dict = I18N[state.lang] || I18N.sr;
+          const targetRole = btn.dataset.role;
+          if (targetRole === 'marina' && state.role !== 'marina') {
+            const entered = window.prompt(dict.pinPrompt);
+            if (entered !== MARINA_PIN) {
+              showToast(dict.pinWrong);
+              return;
+            }
+          }
+          state.role = targetRole;
           if (state.role === 'marina') {
             getActiveConv().unread = false;
           }
-          persistState();
           renderAll();
         });
       });
