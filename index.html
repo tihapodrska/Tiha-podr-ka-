@@ -850,29 +850,31 @@
       box-shadow: var(--shadow);
     }
 
-    .amount-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+    .account-box {
       margin: 12px 0;
-    }
-
-    .amount-btn {
-      padding: 10px 8px;
+      padding: 12px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
       background: var(--surface-soft);
-      font-family: inherit;
-      font-weight: 700;
-      font-size: 0.9rem;
-      color: var(--ink);
-      cursor: pointer;
+      border: 1px solid var(--border);
     }
 
-    .amount-btn.active {
-      background: var(--terracotta);
-      color: #fff;
-      border-color: transparent;
+    .account-label {
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    .account-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .account-purpose {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 6px;
     }
 
     .toast {
@@ -1090,24 +1092,18 @@
         <button type="button" class="btn btn-sm" id="closeSupportBtn">✕</button>
       </div>
       <p style="font-size:0.86rem; color:var(--ink-muted); margin:8px 0 0;" id="t-support-desc">
-        Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, izaberi iznos:
+        Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, možeš uplatiti na račun:
       </p>
 
-      <div class="amount-grid">
-        <button type="button" class="amount-btn active" data-rsd="300">300 RSD</button>
-        <button type="button" class="amount-btn" data-rsd="500">500 RSD</button>
-        <button type="button" class="amount-btn" data-rsd="1000">1.000 RSD</button>
+      <div class="account-box">
+        <div class="account-label" id="t-account-label">265000000756728144:</div>
+        <div class="account-value" id="rsdAccountNumber">265000000756728144</div>
+        <div class="account-purpose" id="t-account-purpose">Svrha uplate: Dobrovoljni prilog — Tiha Podrška</div>
       </div>
 
-      <input type="number" min="50" step="50" class="input" id="customRsdInput" placeholder="Drugi iznos u RSD (npr. 750)" />
-
-      <p style="font-size:0.78rem; color:var(--ink-soft); margin:10px 0 14px;" id="t-support-wallet-note">
-        Veza ka novčaniku ili načinu uplate u dinarima biće povezana naknadno, tako da osetljivi podaci ne ostaju na stranici.
-      </p>
-
-      <div style="display:flex; justify-content:flex-end; gap:8px;">
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
         <button type="button" class="btn" id="cancelSupportBtn"><span id="t-cancel-btn">Zatvori</span></button>
-        <button type="button" class="btn btn-primary" id="confirmSupportBtn"><span id="t-confirm-support">Pripremi iznos</span></button>
+        <button type="button" class="btn btn-primary" id="copyAccountBtn"><span id="t-copy-account-btn">Kopiraj broj računa</span></button>
       </div>
     </div>
   </div>
@@ -1165,11 +1161,11 @@
           footerNote: 'Bez pravog imena, adrese ili telefona — čuvamo privatnost i mir.',
           supportFooter: 'Želiš da ostaviš mali znak zahvalnosti?',
           supportModalTitle: 'Znak zahvalnosti (RSD)',
-          supportDesc: 'Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, izaberi iznos:',
-          customRsdPlaceholder: 'Drugi iznos u RSD (npr. 750)',
-          supportWalletNote: 'Veza ka novčaniku ili načinu uplate u dinarima biće povezana naknadno, tako da osetljivi podaci ne ostaju na stranici.',
+          supportDesc: 'Razgovor je uvek otvoren i besplatan. Ako želiš da ostaviš simboličan dobrovoljni prilog u dinarima, možeš uplatiti na račun:',
+          accountLabel: 'Broj računa (RSD):',
+          accountPurpose: 'Svrha uplate: Dobrovoljni prilog — Tiha Podrška',
           cancelBtn: 'Zatvori',
-          confirmSupport: 'Pripremi iznos',
+          copyAccountBtn: 'Kopiraj broj računa',
           anonGuest: 'Anonimni gost',
           marinaName: 'Marina',
           unreadBadge: 'Novo',
@@ -1195,7 +1191,7 @@
           toastNotFound: 'Nije pronađen razgovor sa tom šifrom.',
           toastResetConfirm: 'Klikni još jednom „Obriši / ispočetka“ za trajno brisanje ovog razgovora.',
           toastResetDone: 'Razgovor je obrisan i započet ispočetka.',
-          toastSupportReady: 'Izabran znak zahvalnosti: ',
+          toastAccountCopied: 'Kopiran broj računa: ',
           pinPrompt: 'Unesi PIN za režim Marina:',
           pinWrong: 'Pogrešan PIN.'
         },
@@ -1244,11 +1240,11 @@
           footerNote: 'No real name, address, or phone number needed — protecting privacy and calm.',
           supportFooter: 'Want to leave a small token of thanks?',
           supportModalTitle: 'Token of thanks (RSD)',
-          supportDesc: 'Conversation is always open and free. If you would like to leave a voluntary contribution in dinars (RSD), pick an amount:',
-          customRsdPlaceholder: 'Custom amount in RSD (e.g. 750)',
-          supportWalletNote: 'Your wallet or RSD payment link will be connected later so sensitive data never stays on the page.',
+          supportDesc: 'Conversation is always open and free. If you would like to leave a voluntary contribution in dinars (RSD), you can transfer to:',
+          accountLabel: 'Bank account (RSD):',
+          accountPurpose: 'Payment reference: Voluntary support — Tiha Podrška',
           cancelBtn: 'Close',
-          confirmSupport: 'Prepare amount',
+          copyAccountBtn: 'Copy account number',
           anonGuest: 'Anonymous guest',
           marinaName: 'Marina',
           unreadBadge: 'New',
@@ -1274,7 +1270,7 @@
           toastNotFound: 'No conversation found with that code.',
           toastResetConfirm: 'Click „Delete / start over“ once more to permanently delete this chat.',
           toastResetDone: 'Conversation deleted and started fresh.',
-          toastSupportReady: 'Selected token of thanks: ',
+          toastAccountCopied: 'Account copied: ',
           pinPrompt: 'Enter PIN for Marina mode:',
           pinWrong: 'Incorrect PIN.'
         }
@@ -1440,10 +1436,10 @@
         document.getElementById('t-support-footer').textContent = dict.supportFooter;
         document.getElementById('supportModalTitle').textContent = dict.supportModalTitle;
         document.getElementById('t-support-desc').textContent = dict.supportDesc;
-        document.getElementById('customRsdInput').placeholder = dict.customRsdPlaceholder;
-        document.getElementById('t-support-wallet-note').textContent = dict.supportWalletNote;
+        document.getElementById('t-account-label').textContent = dict.accountLabel;
+        document.getElementById('t-account-purpose').textContent = dict.accountPurpose;
         document.getElementById('t-cancel-btn').textContent = dict.cancelBtn;
-        document.getElementById('t-confirm-support').textContent = dict.confirmSupport;
+        document.getElementById('t-copy-account-btn').textContent = dict.copyAccountBtn;
 
         const badge = document.getElementById('statusBadge');
         const badgeText = document.getElementById('statusBadgeText');
@@ -1777,7 +1773,6 @@
       });
 
       const supportModal = document.getElementById('supportModal');
-      let selectedRsd = 300;
 
       function openSupportModal() {
         supportModal.classList.add('open');
@@ -1794,21 +1789,14 @@
         if (e.target === supportModal) closeSupportModal();
       });
 
-      document.querySelectorAll('.amount-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selectedRsd = Number(btn.dataset.rsd);
-          document.getElementById('customRsdInput').value = '';
-        });
-      });
-
-      document.getElementById('confirmSupportBtn').addEventListener('click', () => {
+      document.getElementById('copyAccountBtn').addEventListener('click', () => {
         const dict = I18N[state.lang] || I18N.sr;
-        const customVal = Number(document.getElementById('customRsdInput').value);
-        const amount = customVal > 0 ? customVal : selectedRsd;
+        const accText = document.getElementById('rsdAccountNumber').textContent.trim();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(accText).catch(() => {});
+        }
         closeSupportModal();
-        showToast(dict.toastSupportReady + amount.toLocaleString('sr-RS') + ' RSD');
+        showToast(dict.toastAccountCopied + accText);
       });
 
       renderAll();
