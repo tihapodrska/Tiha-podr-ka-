@@ -1783,7 +1783,7 @@
         closeSupportModal();
         showToast(dict.toastSupportReady + amount.toLocaleString('sr-RS') + ' RSD');
       });
-
+document.addEventListener('touchend', function(e) { const btn = e.target.closest('button, [role="button"], .status-btn, .lang-btn'); if (btn) { e.preventDefault(); btn.click(); } }, { passive: false });
       renderAll();
     })();
   </script>
